@@ -14,7 +14,7 @@ try:
     st.success("Supabase Database Connected Successfully!")
     connection.close()
 
-except Exceptionas as e:
+except Exception as e:
     st.error("Database connection failed.Please check your Supabase settings.")
 # Page Configuration
 st.set_page_config(
