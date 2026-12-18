@@ -8,15 +8,13 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import csv
 import io
-# Test MySQL Connection
-try:
-    connection = psycopg.connect(st.secrets["postgres"]["url"]
-    )
-        st.success("Supabase Database Connected Successfully!")
 
+try:
+    connection = psycopg.connect(st.secrets["postgres"]["url"])
+    st.success("Supabase Database Connected Successfully!")
     connection.close()
 
-except psycopg.Error as error:
+except psycopg.Error as e:
     st.error(f"Database connection failed: {error}")
 # Page Configuration
 st.set_page_config(
