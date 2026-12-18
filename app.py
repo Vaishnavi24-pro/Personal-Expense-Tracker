@@ -14,8 +14,8 @@ try:
     st.success("Supabase Database Connected Successfully!")
     connection.close()
 
-except psycopg.Error as e:
-    st.error(f"Database connection failed: {error}")
+except Exceptionas as e:
+    st.error("Database connection failed.Please check your Supabase settings.")
 # Page Configuration
 st.set_page_config(
     page_title="Personal Expense Tracker",
