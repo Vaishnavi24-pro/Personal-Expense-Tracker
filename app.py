@@ -1,6 +1,6 @@
 
 import streamlit as st
-import mysql.connector
+import psycopg
 import hashlib
 import os
 import hmac
@@ -10,16 +10,13 @@ import csv
 import io
 # Test MySQL Connection
 try:
-    connection = mysql.connector.connect(
-        **st.secrets["mysql"]
+    connection = psycopg.connect(st.secrets["postgres"]["url"]
     )
-
-    if connection.is_connected():
-        st.success("MySQL Database Connected Successfully!")
+        st.success("Supabase Database Connected Successfully!")
 
     connection.close()
 
-except mysql.connector.Error as error:
+except psycopg.Error as error:
     st.error(f"Database connection failed: {error}")
 # Page Configuration
 st.set_page_config(
@@ -90,8 +87,7 @@ def registration_page():
                     stored_password = salt.hex() + ":" + password_hash.hex()
 
         # Connect to MySQL
-                    connection = mysql.connector.connect(
-                    **st.secrets["mysql"]
+                    connection = psycopg.connect(st.secrets["postgres"]["url"]
                 )
 
                     cursor = connection.cursor()
@@ -112,10 +108,10 @@ def registration_page():
                     cursor.close()
                     connection.close()
 
-                except mysql.connector.IntegrityError:
+                except psycopg.IntegrityError:
                     st.error("Username or email already exists!")
 
-                except mysql.connector.Error as error:
+                except psycopg.Error as error:
                     st.error(f"Database error: {error}")
 
                     st.write("Already have an account?")
@@ -149,8 +145,7 @@ def login_page():
 
             else:
                 try:
-                    connection = mysql.connector.connect(
-                        **st.secrets["mysql"]
+                    connection = psycopg.connect(st.secrets["postgres"]["url"]
                     )
 
                     cursor = connection.cursor()
@@ -195,7 +190,7 @@ def login_page():
                     else:
                         st.error("Username not found!")
 
-                except mysql.connector.Error as error:
+                except psycopg.Error as error:
                     st.error(f"Database error: {error}")
     st.write("Don't have an account?")
 
@@ -258,8 +253,7 @@ def dashboard_page():
 
             else:
                 try:
-                    connection = mysql.connector.connect(
-                        **st.secrets["mysql"]
+                    connection = psycopg.connect(st.secrets["postgres"]["url"]
                     )
 
                     cursor = connection.cursor()
@@ -287,7 +281,7 @@ def dashboard_page():
 
                     st.success("Income added successfully!")
 
-                except mysql.connector.Error as error:
+                except psycopg.Error as error:
                     st.error(f"Database error: {error}")
 
     # ADD EXPENSE
@@ -329,8 +323,7 @@ def dashboard_page():
 
             else:
                 try:
-                    connection = mysql.connector.connect(
-                        **st.secrets["mysql"]
+                    connection = psycopg.connect(st.secrets["postgres"]["url"]
                     )
 
                     cursor = connection.cursor()
@@ -358,7 +351,7 @@ def dashboard_page():
 
                     st.success("Expense added successfully!")
 
-                except mysql.connector.Error as error:
+                except psycopg.Error as error:
                     st.error(f"Database error: {error}")
 
     # VIEW TRANSACTIONS
@@ -367,8 +360,7 @@ def dashboard_page():
         st.subheader("📋 All Transactions")
 
         try:
-            connection = mysql.connector.connect(
-                **st.secrets["mysql"]
+            connection = psycopg.connect(st.secrets["postgres"]["url"]
             )
 
             cursor = connection.cursor()
@@ -407,7 +399,7 @@ def dashboard_page():
             else:
                 st.info("No transactions found!")
 
-        except mysql.connector.Error as error:
+        except psycopg.Error as error:
             st.error(f"Database error: {error}")
 
     # CHECK BALANCE
@@ -416,8 +408,7 @@ def dashboard_page():
         st.subheader("💰 Check Balance")
 
         try:
-            connection = mysql.connector.connect(
-                **st.secrets["mysql"]
+            connection = psycopg.connect(st.secrets["postgres"]["url"]
             )
 
             cursor = connection.cursor()
@@ -456,7 +447,7 @@ def dashboard_page():
 
             col3.metric("Available Balance", f"₹{balance:.2f}")
 
-        except mysql.connector.Error as error:
+        except psycopg.Error as error:
             st.error(f"Database error: {error}")
 
     # MONTHLY SUMMARY
@@ -465,8 +456,7 @@ def dashboard_page():
         st.subheader("📅 Monthly Summary")
 
         try:
-            connection = mysql.connector.connect(
-                **st.secrets["mysql"]
+            connection = psycopg.connect(st.secrets["postgres"]["url"]
             )
 
             cursor = connection.cursor()
@@ -522,7 +512,7 @@ def dashboard_page():
                 f"₹{monthly_balance:.2f}"
             )
 
-        except mysql.connector.Error as error:
+        except psycopg.Error as error:
             st.error(f"Database error: {error}")
 
     # DASHBOARD
@@ -531,8 +521,7 @@ def dashboard_page():
         st.subheader("📊 Expense Tracker Dashboard")
 
         try:
-            connection = mysql.connector.connect(
-                **st.secrets["mysql"]
+            connection = psycopg.connect(st.secrets["postgres"]["url"]
             )
 
             cursor = connection.cursor()
@@ -581,8 +570,7 @@ def dashboard_page():
                 plt.close(fig)
                 # Expense Category Analysis
 
-                connection = mysql.connector.connect(
-                    **st.secrets["mysql"]
+                connection = psycopg.connect(st.secrets["postgres"]["url"]
                 )
 
                 cursor = connection.cursor()
@@ -636,7 +624,7 @@ def dashboard_page():
             cursor.close()
             connection.close()
 
-        except mysql.connector.Error as error:
+        except psycopg.Error as error:
             st.error(f"Database error: {error}")
         # EXPORT TO CSV
     elif menu == "Export to CSV":
@@ -644,8 +632,7 @@ def dashboard_page():
         st.subheader("📥 Export Transactions to CSV")
 
         try:
-            connection = mysql.connector.connect(
-                **st.secrets["mysql"]
+            connection = psycopg.connect(st.secrets["postgres"]["url"]
             )
 
             cursor = connection.cursor()
@@ -697,7 +684,7 @@ def dashboard_page():
             else:
                 st.info("No transactions available to export.")
 
-        except mysql.connector.Error as error:
+        except psycopg.Error as error:
             st.error(f"Database error: {error}")
     # LOGOUT
     st.divider()
